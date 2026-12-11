@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'sha256-WJFRy6z2es348B2xPvaEM9iY3piyaqvChNWeHk8Xv8E='; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'sha256-fc6O4RO6kuLvRzBFjyzcUftgsKP7/vcPBSiyDWM5mwk='; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olga Payze — Pediatric Surgeon and Urologist-Andrologist, Ulyanovsk</title>
@@ -69,6 +69,7 @@
         <a href="../" hreflang="ru" lang="ru" title="Русская версия">RU</a>
         <span class="lang-cur" aria-current="true">EN</span>
       </nav>
+      <button type="button" class="share-btn share-btn-header" data-share aria-label="Share" title="Share" hidden><svg class="share-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
       <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="nav-menu" aria-label="Section menu">
       <label for="nav-toggle" class="nav-burger"><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="sr-only">Section menu</span></label>
       <nav class="nav-menu" id="nav-menu" aria-label="Page sections">
@@ -248,6 +249,8 @@
       <p>This website is for information purposes only. Its contents are not medical advice, are not intended for self-diagnosis or self-treatment, and do not replace an in-person consultation with a doctor. This website is not the website of a medical organization, does not offer medical services and does not accept appointment requests. Medical care is provided by medical organizations under their own licenses; for license information and appointments, please see the organizations' websites.</p>
       <p class="footer-warn">Contraindications exist. Consultation with a specialist is required.</p>
       <p>This website is maintained by Olga N. Payze. Contact regarding the website: <a href="mailto:doctor@olgapayze.ru">doctor@olgapayze.ru</a>. Information current as of 11 December 2026. © 2026, O. N. Payze. <a href="../" hreflang="ru" lang="ru">Русская версия</a></p>
+      <p class="share-row"><button type="button" class="share-btn share-btn-footer" data-share hidden><svg class="share-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f6fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button></p>
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
     </div>
   </footer>
 <script>
@@ -259,6 +262,40 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && t.checked) { t.checked = false; }
+    });
+  })();
+  (function () {
+    var btns = document.querySelectorAll('[data-share]');
+    if (!btns.length) return;
+    var ru = document.documentElement.lang !== 'en';
+    var url = ru ? 'https://olgapayze.ru/' : 'https://olgapayze.ru/en/';
+    var text = ru ? 'Пайзе Ольга Николаевна — детский хирург, детский уролог-андролог, Ульяновск' : 'Olga Payze — Pediatric Surgeon and Pediatric Urologist-Andrologist, Ulyanovsk';
+    var done = ru ? 'Ссылка скопирована' : 'Link copied';
+    var fail = ru ? 'Не удалось скопировать ссылку: ' : 'Could not copy the link: ';
+    var status = document.getElementById('share-status');
+    var timer;
+    function say(msg) {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.add('is-visible');
+      clearTimeout(timer);
+      timer = setTimeout(function () { status.classList.remove('is-visible'); status.textContent = ''; }, 3000);
+    }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say(done); }, function () { say(fail + url); });
+      } else { say(fail + url); }
+    }
+    btns.forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: document.title, text: text, url: url }).catch(function (e) {
+            if (e && e.name === 'AbortError') return;
+            copy();
+          });
+        } else { copy(); }
+      });
     });
   })();
   </script>
