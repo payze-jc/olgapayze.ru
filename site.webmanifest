@@ -1,0 +1,14 @@
+{
+  "name": "Пайзе Ольга Николаевна — детский хирург",
+  "short_name": "Ольга Пайзе",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#f4f9fc",
+  "background_color": "#f4f9fc",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,73 @@
+# olgapayze.ru — сайт открыт для поисковых систем и ИИ-поиска.
+# Яндекс: директива Host больше не поддерживается, Clean-param и Crawl-delay не нужны.
+# Группы ниже заданы явно (Яндекс сообщает, что часть его роботов может игнорировать группу "*").
+
+User-agent: *
+Allow: /
+
+# Яндекс (поиск и ответы с ИИ)
+User-agent: YandexBot
+Allow: /
+
+User-agent: YandexAdditional
+Allow: /
+
+User-agent: YandexAdditionalBot
+Allow: /
+
+# Google (поиск и Gemini/ИИ-обзоры)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI (ChatGPT)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Anthropic (Claude)
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Microsoft Bing / Copilot, Apple
+User-agent: bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# xAI (Grok)
+# Официального токена краулеров xAI не публикует (в docs.x.ai нет страницы о краулерах).
+# GrokBot и xAI-SearchBot — имена, которые приводят открытые каталоги ботов
+# (darkvisitors.com/agents/grokbot, darkvisitors.com/agents/xai-searchbot; ai.robots.txt).
+# Если xAI использует другой user-agent, он покрыт общей группой User-agent: * / Allow: / выше.
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-SearchBot
+Allow: /
+
+Sitemap: https://olgapayze.ru/sitemap.xml
