@@ -347,3 +347,18 @@ h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; color: #173650; }
   body { background: #fff; font-size: 12pt; }
   .card, .facts, .sci, .db { box-shadow: none; }
 }
+
+/* Language switcher (RU / EN) */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1; }
+.lang-switch a, .lang-switch .lang-cur { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 28px; padding: 0 8px; border-radius: 999px; }
+.lang-switch a { color: var(--muted); }
+.lang-switch a:hover { color: var(--blue); background: var(--blue-soft); text-decoration: none; }
+.lang-switch .lang-cur { color: #fff; background: var(--blue); }
+@media (min-width: 901px) {
+  .nav-menu { order: 2; margin-left: auto; }
+  .lang-switch { order: 3; margin-left: 16px; }
+}
+@media (max-width: 900px) {
+  .lang-switch a, .lang-switch .lang-cur { height: 34px; min-width: 40px; }
+}
+@media print { .lang-switch { display: none; } }
