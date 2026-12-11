@@ -225,7 +225,7 @@ h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; color: #173650; }
 
 /* Science list */
 .sci { list-style: none; margin: 0 0 12px; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-.sci li { display: grid; grid-template-columns: 190px 1fr; column-gap: 18px; row-gap: 2px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.sci li { display: grid; grid-template-columns: 216px 1fr; column-gap: 18px; row-gap: 2px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .sci li:last-child { border-bottom: 0; }
 .sci-type { grid-row: span 2; color: var(--teal); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding-top: 3px; }
 .sci-title { font-weight: 600; color: #173650; }
@@ -399,3 +399,8 @@ h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; color: #173650; }
   .lang-switch { margin-left: auto; }
   .share-btn-header, .nav-burger { margin-left: 6px; }
 }
+
+/* Icons for science category labels */
+.sci-type:has(.sci-ico) { display: flex; align-items: flex-start; gap: 7px; }
+.sci-ico { flex: none; width: 17px; height: 17px; margin-top: 0; }
+.sci-ico-orcid { margin-top: 0; }
